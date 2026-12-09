@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Last Sip</title>
+<meta name="description" content="The mouthful left in a cup can ruin the paper under it. Watch it happen, then find the cheapest way to stop it, in your own language and currency.">
+<meta name="theme-color" content="#EDF1F9">
+<meta name="color-scheme" content="light dark">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314357A'/%3E%3Cpath d='M16 5c5 7 8 11 8 15a8 8 0 0 1-16 0c0-4 3-8 8-15z' fill='%23F29B2F'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="assets/app/icon-192.png">
+<style>
+/*{{CSS}}*/
+</style>
+</head>
+<body data-view="bin">
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+<header class="top">
+  <a class="brand" href="#/" data-i18n-label="brand.home" aria-label="Last Sip, home">
+    <svg viewBox="0 0 20 28" aria-hidden="true"><path d="M10 1c6 9 9 14 9 18a9 8.6 0 0 1-18 0c0-4 3-9 9-18z"/></svg>
+    <span>Last Sip</span>
+  </a>
+  <nav class="main-nav" aria-label="Sections">
+    <a href="#/" data-nav="bin" data-i18n="nav.bin">The bin</a>
+    <a href="#/fix" data-nav="fix" data-i18n="nav.fix">Find the fix</a>
+    <a href="#/live" data-nav="live"><span data-i18n="nav.live">Live</span><i class="live-dot" aria-hidden="true"></i></a>
+    <a href="#/act" data-nav="act" data-i18n="nav.act">Take action</a>
+    <a href="#/kit" data-nav="kit" data-i18n="nav.kit">Field kit</a>
+    <a href="#/method" data-nav="method" data-i18n="nav.method">Method</a>
+  </nav>
+  <div class="tools">
+    <button class="locale" type="button" data-open-settings data-i18n-label="set.open" aria-label="Settings: language, currency, units">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg>
+      <span data-locale-badge>EN · USD</span>
+    </button>
+    <button class="sound" type="button" aria-pressed="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 9v6h4l5 4V5L8 9H4z"/>
+        <path class="waves" d="M16 9c1.5 1.7 1.5 4.3 0 6M18.5 6.5c3 3.1 3 7.9 0 11"/>
+        <path class="slash" d="M16 9l6 6M22 9l-6 6"/>
+      </svg>
+      <span class="visually-hidden">Sound</span>
+    </button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- The bin ------------------------------------------------------------ -->
+<section class="view" data-view="bin" aria-label="The bin">
+  <h1 class="visually-hidden" data-i18n="bin.title">Last Sip: watch one cup soak a bin</h1>
+  <div class="stage">
+    <canvas class="ground" aria-hidden="true"></canvas>
+    <canvas class="scene" tabindex="0" role="application" data-i18n-label="bin.canvas" aria-label="A bin filling with rubbish."></canvas>
+
+    <div class="readout">
+      <p class="kept"><output class="money" data-out="kept">0.00</output> <span data-i18n="bin.kept">of paper still sells</span></p>
+      <p class="lost"><output data-out="lost">0.00</output> <span data-i18n="bin.lost">soaked and unsellable</span></p>
+      <div class="meter" aria-hidden="true"><span data-out="meter"></span></div>
+      <p class="count"><span data-out="meter-text"></span><span data-out="count">Nothing thrown in yet</span></p>
+    </div>
+
+    <div class="actions">
+      <button type="button" data-act="weigh" class="solid weigh">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14l-2-11H7L5 20zM9 9a3 3 0 0 1 6 0"/></svg>
+        <span data-i18n="bin.weigh">Weigh the bin</span>
+      </button>
+      <button type="button" data-act="pour" aria-pressed="false" class="toggle"><span data-i18n="bin.pour">Pour cups first</span></button>
+      <button type="button" data-act="rain" aria-expanded="false" aria-haspopup="true" class="rain-button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14a4 4 0 0 1 .5-8 5.5 5.5 0 0 1 10.6 1.4A3.4 3.4 0 0 1 17 14H6zM8 17l-1 3M12 17l-1 3M16 17l-1 3"/></svg>
+        <span data-i18n="bin.rain">Rain</span>
+      </button>
+      <button type="button" data-act="pause" aria-pressed="false" class="pause">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
+        <span>Pause</span>
+      </button>
+      <button type="button" data-act="fresh" class="fresh">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12a7 7 0 1 1-2.1-5M19 4v4h-4"/></svg>
+        <span data-i18n="bin.new">New bin</span>
+      </button>
+    </div>
+    <div class="rain-menu" data-rain-menu hidden></div>
+
+    <div class="tray" role="group" aria-label="Throw something in"></div>
+
+    <p class="hint" data-hint data-i18n="bin.hint">Drag anything. Tap a stain to see which cup did it.</p>
+    <p class="banner" data-banner role="status" hidden></p>
+
+    <aside class="card" data-card hidden aria-live="polite"></aside>
+
+    <div class="slip-wrap" data-slip-wrap hidden>
+      <div class="slip" role="dialog" aria-modal="false" aria-labelledby="slip-title" data-slip></div>
+    </div>
+  </div>
+</section>
+
+<!-- Find the fix ------------------------------------------------------- -->
+<section class="view page" data-view="fix" hidden>
+  <div class="wrap">
+    <h1 data-i18n="fix.h1">Find the fix for your place</h1>
+    <p class="lede" data-i18n="fix.lede"></p>
+
+    <form class="setup" data-setup>
+      <fieldset class="places"></fieldset>
+      <div class="dials">
+        <label><span data-i18n="fix.share"></span> <output></output>
+          <input type="range" name="share" min="10" max="100" step="5"></label>
+        <label><span data-i18n="fix.ml"></span> <output></output>
+          <input type="range" name="ml" min="5" max="60" step="1"></label>
+        <label><span data-i18n="fix.follow"></span> <output></output>
+          <input type="range" name="follow" min="10" max="100" step="5"></label>
+        <label><span data-i18n="fix.limit"></span> <output></output>
+          <input type="range" name="limit" min="4" max="25" step="1"></label>
+        <label><span data-i18n="fix.fills"></span> <output></output>
+          <input type="range" name="fills" min="1" max="8" step="1"></label>
+        <label><span data-i18n="fix.rain"></span> <output></output>
+          <input type="range" name="rain" min="0" max="20" step="0.5"></label>
+        <label class="price-dial"><span data-price-label>Your buyer pays</span>
+          <span class="money-field"><span data-symbol>USD</span><input type="number" name="price" min="0" step="any" inputmode="decimal"></span></label>
+      </div>
+      <details class="costs">
+        <summary data-i18n="fix.costs">What each fix costs you</summary>
+        <p class="fine" data-i18n="fix.costsHint"></p>
+        <div class="cost-grid" data-costs></div>
+      </details>
+      <div class="run">
+        <button type="submit" class="solid" data-i18n="fix.compare">Compare the options</button>
+        <button type="button" data-more hidden data-i18n="fix.more">Add twelve more days</button>
+        <p data-progress role="status"></p>
+      </div>
+      <div class="progress" aria-hidden="true"><span data-bar></span></div>
+    </form>
+
+    <p class="verdict" data-verdict aria-live="polite"></p>
+    <div class="after" data-after hidden>
+      <button type="button" class="solid" data-fix-act="poster" data-i18n="fix.poster">Make a poster for this</button>
+      <button type="button" data-fix-act="share" data-i18n="fix.shareBtn">Share this result</button>
+      <button type="button" data-fix-act="csv" data-i18n="fix.csv">Download the numbers</button>
+    </div>
+
+    <div class="field">
+      <table class="results">
+        <caption class="visually-hidden" data-i18n="fix.caption"></caption>
+        <thead>
+          <tr>
+            <th scope="col" data-i18n="fix.option">Option</th>
+            <th scope="col" data-i18n="fix.bins">The same days, bin by bin</th>
+            <th scope="col" data-i18n="fix.extra">Extra paper sold in a month</th>
+            <th scope="col" data-i18n="fix.worth">What it is worth</th>
+          </tr>
+        </thead>
+        <tbody data-rows></tbody>
+      </table>
+      <p class="key"><span class="swatch sells"></span> <span data-i18n="fix.keySells"></span> <span class="swatch wet"></span> <span data-i18n="fix.keyWet"></span> <span class="swatch whisker"></span> <span data-i18n="fix.keyRange"></span></p>
+    </div>
+  </div>
+</section>
+
+<!-- Live ---------------------------------------------------------------- -->
+<section class="view page" data-view="live" hidden>
+  <div class="wrap">
+    <p class="net" data-net></p>
+    <h1 data-i18n="live.h1">Live extras</h1>
+    <p class="lede" data-i18n="live.lede"></p>
+
+    <section class="block where" id="where">
+      <h2 data-i18n="live.where"></h2>
+      <div class="row">
+        <button type="button" class="solid" data-live="locate">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="7"/></svg>
+          <span data-i18n="live.locate"></span>
+        </button>
+        <form class="town" data-town>
+          <label><span class="visually-hidden" data-i18n="live.town"></span><input name="q" type="search" autocomplete="off" data-i18n-ph="live.town" maxlength="80"></label>
+          <button type="submit" data-i18n="live.search"></button>
+        </form>
+      </div>
+      <ul class="towns" data-towns></ul>
+      <p class="spot" data-spot></p>
+    </section>
+
+    <div class="live-grid">
+      <section class="block card-block" id="weather">
+        <h2 data-i18n="wx.title"></h2>
+        <p class="sub" data-i18n="wx.lede"></p>
+        <button type="button" data-live="weather" class="solid" data-i18n="wx.get"></button>
+        <div data-weather></div>
+      </section>
+
+      <section class="block card-block" id="rates">
+        <h2 data-i18n="rt.title"></h2>
+        <p class="sub" data-i18n="rt.lede"></p>
+        <div data-rates></div>
+        <button type="button" data-live="rates" data-i18n="rt.refresh"></button>
+        <p class="credit"><a href="https://www.exchangerate-api.com" rel="noopener" target="_blank" data-i18n="rt.credit">Rates By Exchange Rate API</a></p>
+      </section>
+    </div>
+
+    <section class="block" id="nearby">
+      <h2 data-i18n="nb.title"></h2>
+      <p class="sub" data-i18n="nb.lede"></p>
+      <div class="row">
+        <label class="inline"><span data-i18n="nb.within"></span> <select data-radius></select></label>
+        <button type="button" class="solid" data-live="nearby" data-i18n="nb.find"></button>
+      </div>
+      <div class="nearby">
+        <canvas class="radar" data-radar aria-hidden="true"></canvas>
+        <div data-nearby></div>
+      </div>
+      <p class="credit"><a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank" data-i18n="nb.credit"></a></p>
+    </section>
+
+    <section class="block" id="scan">
+      <h2 data-i18n="ph.title"></h2>
+      <p class="sub" data-i18n="ph.lede"></p>
+      <div class="scan">
+        <div class="shot">
+          <label class="button solid file">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg>
+            <span data-i18n="ph.take"></span>
+            <input type="file" accept="image/*" capture="environment" data-photo>
+          </label>
+          <p class="fine" data-i18n="ph.first"></p>
+          <canvas class="preview" data-preview hidden></canvas>
+          <p class="scan-status" data-scan-status role="status"></p>
+        </div>
+        <div class="tally">
+          <p class="fine" data-i18n="ph.byHand"></p>
+          <div class="counts" data-counts></div>
+          <div class="row">
+            <button type="button" class="solid" data-live="fill" data-i18n="ph.fill"></button>
+            <button type="button" data-live="compare" data-i18n="ph.compare"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</section>
+
+<!-- Take action ---------------------------------------------------------- -->
+<section class="view page" data-view="act" hidden>
+  <div class="wrap">
+    <h1 data-i18n="act.h1">Take action</h1>
+    <p class="lede" data-i18n="act.lede"></p>
+
+    <section class="block" id="year">
+      <h2 data-i18n="act.year"></h2>
+      <p class="sub" data-year-from></p>
+      <div class="impact" data-impact></div>
+      <p class="fine"><span data-i18n="act.rule"></span> <a href="https://archive.epa.gov/wastes/conserve/materials/paper/web/html/index-2.html" rel="noopener" target="_blank">EPA</a></p>
+    </section>
+
+    <section class="block" id="poster">
+      <h2 data-i18n="po.title"></h2>
+      <p class="sub" data-i18n="po.lede"></p>
+      <div class="poster-tool">
+        <form class="poster-form" data-poster>
+          <label><span data-i18n="po.lang"></span><select name="lang"></select></label>
+          <label><span data-i18n="po.link"></span><input type="url" name="link" placeholder="https://" inputmode="url" maxlength="300"><small data-i18n="po.linkHint"></small></label>
+          <label class="check"><input type="checkbox" name="stat" checked> <span data-i18n="po.stat"></span></label>
+          <div class="row">
+            <button type="button" class="solid" data-poster-act="download" data-i18n="po.download"></button>
+            <button type="button" data-poster-act="print" data-i18n="po.print"></button>
+            <button type="button" data-poster-act="share" data-i18n="po.share"></button>
+          </div>
+        </form>
+        <figure class="poster-frame"><canvas data-poster-canvas role="img"></canvas></figure>
+      </div>
+    </section>
+
+    <div class="act-grid">
+      <section class="block" id="history">
+        <h2 data-i18n="hist.title"></h2>
+        <div data-history></div>
+      </section>
+
+      <section class="block" id="buyer">
+        <h2 data-i18n="by.title"></h2>
+        <p class="sub" data-i18n="by.lede"></p>
+        <form class="buyer" data-buyer>
+          <label><span data-i18n="by.name"></span><input name="name" autocomplete="off" maxlength="80"></label>
+          <label><span data-i18n="by.phone"></span><input name="phone" type="tel" inputmode="tel" autocomplete="off" maxlength="32"></label>
+          <label><span data-buyer-price></span><span class="money-field"><span data-symbol>USD</span><input name="price" type="number" min="0" step="any" inputmode="decimal"></span></label>
+        </form>
+        <div class="row" data-buyer-links></div>
+      </section>
+    </div>
+  </div>
+</section>
+
+<!-- Field kit ---------------------------------------------------------- -->
+<section class="view page" data-view="kit" hidden>
+  <div class="wrap">
+    <h1 data-i18n="kit.h1">Check it on a real bin</h1>
+    <p class="lede" data-i18n="kit.lede"></p>
+
+    <ol class="steps">
+      <li>
+        <h2 data-i18n="kit.s1"></h2>
+        <p data-i18n="kit.s1p"></p>
+        <div class="inputs">
+          <label><span data-i18n="kit.cups"></span> <input type="number" min="0" step="1" data-audit="cups" inputmode="numeric"></label>
+          <label><span data-i18n="kit.jug"></span> <input type="number" min="0" step="1" data-audit="jug" inputmode="decimal"></label>
+        </div>
+        <p class="result" data-result="cup"></p>
+      </li>
+      <li>
+        <h2 data-i18n="kit.s2"></h2>
+        <p data-i18n="kit.s2p"></p>
+        <div class="inputs">
+          <label><span data-i18n="kit.dry"></span> <input type="number" min="0" step="0.1" data-audit="dry" inputmode="decimal"></label>
+          <label><span data-i18n="kit.wet"></span> <input type="number" min="0" step="0.1" data-audit="wet" inputmode="decimal"></label>
+        </div>
+        <p class="result" data-result="strip"></p>
+        <label class="check"><input type="checkbox" data-audit="use"> <span data-i18n="kit.use"></span></label>
+      </li>
+      <li>
+        <h2 data-i18n="kit.s3"></h2>
+        <p data-i18n="kit.s3p"></p>
+        <div class="sheet-scroll">
+          <table class="sheet">
+            <thead>
+              <tr><th scope="col" rowspan="2" data-i18n="kit.day">Day</th><th scope="colgroup" colspan="2" data-i18n="kit.before"></th><th scope="colgroup" colspan="2" data-i18n="kit.after"></th></tr>
+              <tr><th scope="col" data-i18n="kit.all"></th><th scope="col" data-i18n="kit.took"></th><th scope="col" data-i18n="kit.all"></th><th scope="col" data-i18n="kit.took"></th></tr>
+            </thead>
+            <tbody data-sheet></tbody>
+          </table>
+        </div>
+        <p class="result big" data-result="weeks"></p>
+        <div class="run">
+          <button type="button" data-kit="print" class="solid" data-i18n="kit.print"></button>
+          <button type="button" data-kit="csv" data-i18n="kit.csv"></button>
+          <button type="button" data-kit="clear" data-i18n="kit.clear"></button>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- Method ------------------------------------------------------------- -->
+<section class="view page" data-view="method" hidden>
+  <div class="wrap prose" lang="en">
+    <p class="method-note" data-i18n="method.note" lang="bn"></p>
+    <h1>Method</h1>
+    <p class="lede">Last Sip is a model of one shared bin seen from the side. Things fall in, liquid moves, and at the end someone has to decide which paper is still worth buying.</p>
+
+    <h2>Why liquid</h2>
+    <p>Dry paper from a shared bin can be sold. Wet paper usually cannot: it weighs more, rots, and the buyer turns it down. In Dhaka, food and vegetable waste makes up about 70% of what households throw out by weight (<a href="https://file.scirp.org/Html/5-2710423_66909.htm" rel="noopener" target="_blank">study</a>), so anything dry that shares a bin is at risk. The question here is narrow on purpose: how much paper does the liquid in a bin take with it, and what is the cheapest way to keep them apart?</p>
+
+    <h2>How the bin works</h2>
+    <h3>Things</h3>
+    <p>Everything is built from small discs and solved with position based dynamics in eight substeps per frame. Paper is a chain that can fold. Cups, bottles and cans hold their shape. Cardboard holds its shape until it gets wet, then it sags. Discs push each other apart and grip each other with friction, which is why the pile stands up.</p>
+    <h3>Liquid</h3>
+    <p>Tea is a separate set of drops using double density relaxation (Clavet, Beaudoin and Poulin, 2005). Drops collide with everything, pool in cups, pour when a cup tips, and are taken up by anything absorbent they touch.</p>
+    <h3>Soaking</h3>
+    <p>Water moves from wetter paper to drier paper wherever two discs touch, a little faster downwards than up. Some of it stays behind in every spot it passes, so a spill stops spreading when it has nothing left to give. Fluxes are limited so that no disc gives more than it has or takes more than it can hold. Water is moved, never created.</p>
+    <h3>Rain</h3>
+    <p>The bin is open at the top, 40 cm across, so 1 mm of rain puts 160 g of water into it. Rain is one more named source, so its damage is traced and replayed like a cup's: "the same bin with a lid on" is the same log with the rain taken out. In the comparison, a lid only helps on the fills where people remember to close it.</p>
+    <h3>Whose drop is whose</h3>
+    <p>Every gram carries the name of the cup, bottle or peel it came from, and keeps it as it mixes. That is how a stain can be traced, and how the damage can be shared out between spills.</p>
+    <h3>Replaying a bin</h3>
+    <p>Every throw and every drag is written down, and the model uses no unseeded randomness. Playing the log back gives the same bin to the last decimal, so "the same bin with that cup poured out" changes exactly one thing at the start. The pile may then fall differently, as a real pile would, so one replay is one possible outcome.</p>
+    <h3>Comparing fixes</h3>
+    <p>For each of twelve days a list of rubbish is drawn for your place. Every option gets that same list, and the same people who forget. The gain is the paired difference from changing nothing, and the line drawn around it is a 95% bootstrap interval. If the interval reaches zero, the page says there is no clear gain.</p>
+
+    <h2 id="numbers">The numbers it uses</h2>
+    <div class="sheet-scroll">
+    <table class="numbers">
+      <thead><tr><th scope="col">Number</th><th scope="col">Value</th><th scope="col">Where it comes from</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Buyer's limit</th><td>Unsellable above 10% of its own weight in liquid</td><td>The European paper grade standard EN 643 sets a <a href="https://www.fefco.org/download/file/fid/3408" rel="noopener" target="_blank">10% moisture tolerance</a>, and bales over <a href="https://www.researchgate.net/publication/351672869_Moisture_Measurement_in_Paper_and_Cardboard_Packaging_Waste_Bales_for_Recycling" rel="noopener" target="_blank">25% have been reported as rejected</a>. This line is for liquid added on top of normal moisture, so it sits between them. Set it to match your buyer.</td></tr>
+        <tr><th scope="row">Paper price</th><td>৳15 per kg, converted to your currency</td><td>Dhaka <a href="https://getscraprate.com/bd/dhaka" rel="noopener" target="_blank">scrap listings</a> showed about ৳13 for old newspaper in October 2026. Prices of ৳35 to ৳40 were <a href="https://www.tbsnews.net/features/panorama/bhangari-shops-where-they-recycle-refurbish-and-resell-preloved-items-701206" rel="noopener" target="_blank">reported in 2023</a>. Outside Bangladesh this is only a starting point: type what your own buyer pays in Settings.</td></tr>
+        <tr><th scope="row">Paper takes up</th><td>1.4 to 1.8 g of water per g</td><td>An assumption. The strip test in the field kit replaces it with your own figure.</td></tr>
+        <tr><th scope="row">Stays behind</th><td>12% of what a spot can hold</td><td>An assumption that controls how far one spill can travel.</td></tr>
+        <tr><th scope="row">Left in a cup</th><td>About 30 ml in a canteen</td><td>An assumption. Measure it, it takes ten minutes.</td></tr>
+        <tr><th scope="row">Cost of each fix</th><td>Bucket ৳150, paper box ৳120, second bin ৳600, lid ৳100, extra emptying ৳30 a day</td><td>Rough Dhaka estimates used for payback, converted to your currency. Change them under "What each fix costs you".</td></tr>
+        <tr><th scope="row">Rain into the bin</th><td>160 g for each mm</td><td>The open top of the bin is taken as 40 cm by 40 cm.</td></tr>
+        <tr><th scope="row">Exchange rates</th><td>Saved on 8 December 2026, updated once a day when online</td><td><a href="https://www.exchangerate-api.com" rel="noopener" target="_blank">Rates By Exchange Rate API</a>.</td></tr>
+        <tr><th scope="row">A year of recycled paper</th><td>Per ton: 17 trees, 26,500 L of water, 2.5 m³ of landfill</td><td>Rules of thumb from the <a href="https://archive.epa.gov/wastes/conserve/materials/paper/web/html/index-2.html" rel="noopener" target="_blank">US EPA</a>, for a short ton (907 kg). Rough, and only meant to give a sense of size.</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2 id="live-method">Live extras</h2>
+    <p>Everything above works offline. With a connection, the Live page adds four things, each only when you tap. A location is rounded to about 1 km before it is sent.</p>
+    <ul>
+      <li>Bin weather: today's rain from <a href="https://open-meteo.com/" rel="noopener" target="_blank">Open-Meteo</a> (CC BY 4.0), turned into the water that would land in an open bin, and passed to the bin or the comparison.</li>
+      <li>Who takes paper near you: recycling points and scrap dealers from <a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">OpenStreetMap</a>, through the Overpass API. Places that say they do not take paper are left out.</li>
+      <li>What is in your bin: a photo is checked on your own device with <a href="https://github.com/tensorflow/tfjs-models/tree/master/coco-ssd" rel="noopener" target="_blank">COCO-SSD</a> in TensorFlow.js (Apache 2.0). It spots cups, bottles, fruit and books. You correct the counts and they become "My own bin". The photo is never uploaded.</li>
+      <li>Today's exchange rates, so the converted prices stay current.</li>
+    </ul>
+
+    <h2 id="limits">What it does not do</h2>
+    <ul>
+      <li>It is flat. A real bin has depth, so liquid has more ways to miss the paper, or to find it.</li>
+      <li>Nothing evaporates, rots or smells.</li>
+      <li>Soaking is sped up for the screen. How far a spill gets matters here more than how fast.</li>
+      <li>It has not been checked against weighed bins. That is what the field kit is for.</li>
+      <li>Converted prices are a guide, not a market price. Scrap paper prices differ a lot between cities.</li>
+      <li>The photo recogniser does not know newspaper, cans or wrappers. Those are counted by hand.</li>
+    </ul>
+
+    <h2>What is tested</h2>
+    <p>Automated tests check that every gram of liquid is accounted for, that a replayed log reproduces the bin exactly, that collisions do not invent momentum, that nothing falls through the walls, and that the same inputs always give the same comparison.</p>
+
+    <h2>Keys</h2>
+    <dl class="keys">
+      <div><dt><kbd>Space</kbd></dt><dd>Pause or carry on</dd></div>
+      <div><dt><kbd>1</kbd> to <kbd>8</kbd></dt><dd>Throw something in</dd></div>
+      <div><dt><kbd>P</kbd></dt><dd>Pour cups first</dd></div>
+      <div><dt><kbd>Q</kbd> <kbd>E</kbd></dt><dd>Turn what you are holding (the mouse wheel works too)</dd></div>
+      <div><dt><kbd>[</kbd> <kbd>]</kbd></dt><dd>Step through the spills</dd></div>
+      <div><dt><kbd>W</kbd></dt><dd>Weigh the bin</dd></div>
+      <div><dt><kbd>R</kbd></dt><dd>Rain</dd></div>
+      <div><dt><kbd>N</kbd></dt><dd>New bin</dd></div>
+      <div><dt><kbd>M</kbd></dt><dd>Sound on or off</dd></div>
+      <div><dt><kbd>Esc</kbd></dt><dd>Close</dd></div>
+    </dl>
+
+    <h2>Credits</h2>
+    <p>Typeset in Bricolage Grotesque, with Bangla and the taka sign in Noto Sans Bengali, both under the SIL Open Font License. QR codes by qrcode-generator (MIT). The code is released under the MIT licence.</p>
+  </div>
+</section>
+
+</main>
+
+<nav class="tabs" aria-label="Sections">
+  <a href="#/" data-nav="bin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14l-1.4 13H6.4L5 7zM3 7h18M9 7V4h6v3"/></svg><span data-i18n="tab.bin">Bin</span></a>
+  <a href="#/fix" data-nav="fix"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span data-i18n="tab.fix">Fix</span></a>
+  <a href="#/live" data-nav="live"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h.01M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 14 0M2 9.5a15 15 0 0 1 20 0"/></svg><span data-i18n="tab.live">Live</span></a>
+  <a href="#/act" data-nav="act"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-7-4-7 4V3z"/></svg><span data-i18n="tab.act">Act</span></a>
+  <a href="#/kit" data-nav="kit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6L5 19a1.5 1.5 0 0 0 1.3 2h11.4a1.5 1.5 0 0 0 1.3-2l-5-10V3"/></svg><span data-i18n="tab.kit">Test</span></a>
+</nav>
+
+<dialog class="settings" data-settings aria-labelledby="settings-title">
+  <form method="dialog">
+    <h2 id="settings-title" data-i18n="set.title">Settings</h2>
+    <fieldset class="seg">
+      <legend data-i18n="set.lang">Language</legend>
+      <label><input type="radio" name="lang" value="en"><span>English</span></label>
+      <label><input type="radio" name="lang" value="bn"><span lang="bn">বাংলা</span></label>
+    </fieldset>
+    <label class="field-row"><span data-i18n="set.currency">Currency</span><select name="currency"></select></label>
+    <label class="field-row"><span data-set-price>Your buyer pays</span>
+      <span class="money-field"><span data-symbol>USD</span><input type="number" name="price" min="0" step="any" inputmode="decimal"></span>
+      <small data-i18n="set.priceHint"></small></label>
+    <fieldset class="seg">
+      <legend data-i18n="set.units">Units</legend>
+      <label><input type="radio" name="units" value="metric"><span data-i18n="set.metric">Metric</span></label>
+      <label><input type="radio" name="units" value="us"><span data-i18n="set.us">US</span></label>
+    </fieldset>
+    <fieldset class="seg">
+      <legend data-i18n="set.theme">Theme</legend>
+      <label><input type="radio" name="theme" value="auto"><span data-i18n="set.auto">Auto</span></label>
+      <label><input type="radio" name="theme" value="light"><span data-i18n="set.light">Day</span></label>
+      <label><input type="radio" name="theme" value="dark"><span data-i18n="set.dark">Night</span></label>
+    </fieldset>
+    <p class="fine" data-rates-note></p>
+    <div class="row">
+      <button type="button" data-install hidden data-i18n="set.install">Install as an app</button>
+      <button type="submit" class="solid" data-i18n="set.done">Done</button>
+    </div>
+  </form>
+</dialog>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-brand">
+      <p class="name">Last Sip</p>
+      <p data-i18n="foot.tag">What the last mouthful does to the bin.</p>
+    </div>
+    <nav aria-label="Footer">
+      <div>
+        <h2 data-i18n="foot.use">Use it</h2>
+        <a href="#/" data-i18n="nav.bin">The bin</a>
+        <a href="#/fix" data-i18n="nav.fix">Find the fix</a>
+        <a href="#/live" data-i18n="nav.live">Live</a>
+        <a href="#/act" data-i18n="nav.act">Take action</a>
+      </div>
+      <div>
+        <h2 data-i18n="foot.check">Check it</h2>
+        <a href="#/kit" data-i18n="nav.kit">Field kit</a>
+        <a href="#/method" data-i18n="nav.method">Method</a>
+        <a href="#/method/numbers" data-i18n="foot.numbers">Numbers and sources</a>
+        <a href="#/method/limits" data-i18n="foot.limits">Limits</a>
+      </div>
+      <div>
+        <h2 data-i18n="foot.project">Project</h2>
+        <span data-i18n="foot.mit">MIT licence</span>
+        <span data-i18n="foot.private">No account, no tracking</span>
+        <span data-i18n="foot.offline">Works offline</span>
+        <a data-source hidden rel="noopener" target="_blank" data-i18n="foot.source">Source code</a>
+      </div>
+    </nav>
+    <p class="legal"><span>© 2026 Last Sip</span><span data-i18n="foot.made">Made in Bangladesh</span></p>
+  </div>
+</footer>
+
+<noscript><p class="noscript">Last Sip needs JavaScript to run the bin.</p></noscript>
+
+<script>
+/*{{JS}}*/
+</script>
+</body>
+</html>

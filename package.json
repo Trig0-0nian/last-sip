@@ -1,0 +1,15 @@
+{
+  "name": "last-sip",
+  "version": "2.0.0",
+  "description": "Watch the last sip in a cup soak the paper in a shared bin, then find the cheapest way to keep it dry.",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "build": "node tools/build.cjs",
+    "test": "node --test tests/sim.test.cjs tests/intl.test.cjs tests/app.test.cjs",
+    "test:browser": "python3 tests/browser.py"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
