@@ -100,7 +100,9 @@ docs/screens/          screenshots
 
 Typeset in [Bricolage Grotesque](https://github.com/ateliertriay/bricolage), with Bangla in Noto Sans Bengali. Both are under the SIL Open Font License, and their licences are in `assets/fonts`. QR codes by [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT). Weather by [Open-Meteo](https://open-meteo.com/) (CC BY 4.0). Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors. [Rates By Exchange Rate API](https://www.exchangerate-api.com). Photo recognition by [TensorFlow.js](https://www.tensorflow.org/js) and COCO-SSD (Apache 2.0). Paper rules of thumb from the US EPA.
 
-Built with help from Claude, an AI assistant, for code, tests and writing.
+## Note on tools
+
+The idea, the simulation logic, the choice of datasets and the design of "Last sip" are my own. I used an AI coding assistant (Claude) to help write the code from my specifications. No AI runs inside the app: every calculation happens in your browser, using the formulas and public datasets documented on the Method page.
 
 ## Licence
 
